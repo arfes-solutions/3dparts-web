@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+tools/Unbounded-800.ttf
+salida_*/

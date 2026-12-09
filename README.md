@@ -1,0 +1,52 @@
+# 3dparts.es
+
+Web de **3DPARTS**: piezas, repuestos y regalos impresos en 3D bajo pedido (Bizkaia). Se vende en Wallapop (perfil «3Dparts.es») y la web sirve de escaparate, para pedidos a medida y para captar búsquedas de Google con el blog.
+
+## Estructura
+
+```
+site/            Web estática que se publica tal cual (raíz del dominio)
+  index.html     Portada: historia 3D con scroll, catálogo, configurador de letreros, a medida, blog
+  assets/app.js  Toda la lógica (three.js + GSAP ScrollTrigger + Lenis). Arriba: WHATSAPP y WALLAPOP
+  assets/models.js  Geometría de las piezas (generada por tools/prep_models.py, no editar a mano)
+  assets/vendor/ three 0.170, gsap, ScrollTrigger, lenis (autoalojados, sin CDN)
+  blog/          Artículos SEO (generados por tools/build_blog.py)
+  sitemap.xml, robots.txt
+piezas/          Diseño paramétrico de las piezas que se venden
+  geo.py         Geometría (trimesh + manifold3d): expositor, soporte mando, letrero, Gridfinity
+  stl/           STL listos para imprimir en la Ender 3 (cama 220×220, sin soportes)
+  img/           Renders para los anuncios de Wallapop
+  generar_letrero.py  Letrero personalizado: python piezas/generar_letrero.py "Lucía" 180
+  LEEME.md       Ajustes de impresión de cada pieza
+tools/
+  prep_models.py Regenera site/assets/models.js desde piezas/geo.py
+  build_blog.py  Regenera site/blog/*.html, sitemap.xml y robots.txt
+```
+
+Dependencias Python: `pip install trimesh manifold3d shapely matplotlib pillow numpy scipy fonttools brotli`
+
+## Cómo funciona la portada
+
+`#story` mide ~760vh con un canvas `sticky`. El progreso del scroll (0–1) mueve la escena:
+- 0–0,07: «3DPARTS» se imprime solo al cargar (intro).
+- 5 capítulos de 0,142 cada uno: expositor, soporte, letrero (se levanta, se monta y se enciende), Gridfinity (caen las cajas) y engranaje nuevo junto al roto.
+- 0,78–1: la impresora sube y todas las piezas se colocan juntas.
+
+La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trasera naranja (sección «fundida») + banda emisiva en el shader. Móvil con encuadres y colocación final propios; `prefers-reduced-motion` muestra la escena final estática.
+
+## Pendiente
+
+- [ ] Poner el número de WhatsApp real (`WHATSAPP` en `site/assets/app.js`; ahora `34600000000`).
+- [ ] Poner el enlace al perfil de Wallapop (`WALLAPOP` en el mismo archivo).
+- [ ] Crear el correo hola@3dparts.es o cambiarlo en el pie (index.html y tools/build_blog.py).
+- [ ] Probar en un móvil Android real (rendimiento del 3D).
+- [ ] Desplegar en Cloudflare Pages (directorio de salida `site/`, sin build) y conectar el dominio 3dparts.es.
+- [ ] Alta en Google Search Console y envío de `sitemap.xml`.
+- [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
+- [ ] Más artículos del blog (un repuesto concreto por artículo funciona mejor para SEO).
+
+## Normas a recordar
+
+- Wallapop prohíbe promocionar webs externas en los anuncios: no poner el enlace a 3dparts.es en las descripciones.
+- No fabricar piezas de seguridad de coche (frenos, dirección, cinturones, airbags).
+- Etsy solo admite diseños propios del vendedor; todas las piezas de `piezas/` son originales.
