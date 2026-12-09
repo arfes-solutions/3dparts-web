@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { MODELS } from "./models.js";
 
 /* ====== CONFIGURA AQUÍ ====== */
-const WHATSAPP = "34600000000";               // tu número con prefijo 34, sin + ni espacios
-const WALLAPOP = "https://es.wallapop.com/";  // enlace a tu perfil de Wallapop
+const EMAIL = "contacto@3dparts.es";                                  // correo de pedidos
+const WALLAPOP = "https://es.wallapop.com/user/shortsf-484387609";  // perfil de Wallapop
 /* ============================ */
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -16,9 +16,9 @@ const seg = (t, a, b) => clamp((t - a) / (b - a));
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = () => innerWidth <= 820;
 
-/* ---------------- enlaces WhatsApp / Wallapop ---------------- */
-const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-$$("[data-wa]").forEach((a) => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+/* ---------------- enlaces correo / Wallapop ---------------- */
+const mail = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+$$("[data-mail]").forEach((a) => { a.href = mail(a.dataset.mail, a.dataset.mail + "."); });
 $$("[data-wallapop]").forEach((a) => { a.href = WALLAPOP; a.target = "_blank"; a.rel = "noopener"; });
 
 /* ---------------- scroll suave ---------------- */
@@ -73,8 +73,7 @@ function paintSign() {
   const box = stage.clientWidth - (innerWidth < 560 ? 70 : 120);
   let fs = parseFloat(getComputedStyle(signText).fontSize);
   while (signText.scrollWidth > box && fs > 16) { fs -= 2; signText.style.fontSize = fs + "px"; }
-  $("#signOrder").href = wa(`Hola, quiero un letrero luminoso: "${signText.textContent}", ${sign.size} cm, ${name} (${sign.price} €).`);
-  $("#signOrder").target = "_blank";
+  $("#signOrder").href = mail(`Letrero luminoso "${signText.textContent}"`, `Hola, quiero un letrero luminoso: "${signText.textContent}", ${sign.size} cm, ${name} (${sign.price} €).`);
 }
 $("#signInput").addEventListener("input", (e) => { sign.text = e.target.value; paintSign(); });
 $$("#lightChips .chip").forEach((b) => b.addEventListener("click", () => {
@@ -88,7 +87,7 @@ paintSign();
 
 /* ---------------- formulario a medida ---------------- */
 const customMsg = () => `Hola, necesito una pieza a medida.\n· Tipo: ${$("#cType").value}\n· Marca y modelo: ${$("#cModel").value || "-"}\n· Pieza: ${$("#cDesc").value || "-"}\n· Nombre: ${$("#cName").value || "-"}\n· Localidad: ${$("#cZone").value || "-"}\n(Te adjunto la foto con la regla)`;
-const syncCustom = () => ($("#customSend").href = wa(customMsg()));
+const syncCustom = () => ($("#customSend").href = mail(`Pieza a medida: ${$("#cType").value}`, customMsg()));
 $("#customForm").addEventListener("input", syncCustom);
 $("#customForm").addEventListener("change", syncCustom);
 $("#customForm").addEventListener("submit", (e) => { e.preventDefault(); $("#customSend").click(); });

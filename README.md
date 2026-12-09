@@ -7,7 +7,7 @@ Web de **3DPARTS**: piezas, repuestos y regalos impresos en 3D bajo pedido (Bizk
 ```
 site/            Web estática que se publica tal cual (raíz del dominio)
   index.html     Portada: historia 3D con scroll, catálogo, configurador de letreros, a medida, blog
-  assets/app.js  Toda la lógica (three.js + GSAP ScrollTrigger + Lenis). Arriba: WHATSAPP y WALLAPOP
+  assets/app.js  Toda la lógica (three.js + GSAP ScrollTrigger + Lenis). Arriba: EMAIL y WALLAPOP
   assets/models.js  Geometría de las piezas (generada por tools/prep_models.py, no editar a mano)
   assets/vendor/ three 0.170, gsap, ScrollTrigger, lenis (autoalojados, sin CDN)
   blog/          Artículos SEO (generados por tools/build_blog.py)
@@ -36,9 +36,9 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 
 ## Pendiente
 
-- [ ] Poner el número de WhatsApp real (`WHATSAPP` en `site/assets/app.js`; ahora `34600000000`).
-- [ ] Poner el enlace al perfil de Wallapop (`WALLAPOP` en el mismo archivo).
-- [ ] Crear el correo hola@3dparts.es o cambiarlo en el pie (index.html y tools/build_blog.py).
+- [x] Sin WhatsApp: los pedidos van por correo (`mailto:` con asunto y mensaje rellenos; `EMAIL` en `site/assets/app.js`).
+- [x] Enlace al perfil de Wallapop (`WALLAPOP` en el mismo archivo).
+- [ ] Crear el correo contacto@3dparts.es con reenvío a Gmail (ya puesto en la web y en tools/build_blog.py).
 - [ ] Probar en un móvil Android real (rendimiento del 3D).
 - [ ] Desplegar en Cloudflare Pages (directorio de salida `site/`, sin build) y conectar el dominio 3dparts.es.
 - [ ] Alta en Google Search Console y envío de `sitemap.xml`.
