@@ -116,16 +116,25 @@ ARTS=[
 '''),
 ]
 
+MESES=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"]
+def fecha(d):
+    y,m,dd=d.split("-"); return f"{int(dd)} DE {MESES[int(m)-1]} DE {y}"
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from articulos_dic2026 import ARTS as NUEVOS
+ARTS += NUEVOS
+ARTS.sort(key=lambda a:a.get("date","2026-12-09"), reverse=True)
+
 cards=[]
 for a in ARTS:
     url=f"https://3dparts.es/blog/{a['slug']}.html"
-    ld={"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],"datePublished":"2026-12-09","dateModified":"2026-12-09",
+    d=a.get("date","2026-12-09")
+    ld={"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],"datePublished":d,"dateModified":d,
         "author":{"@type":"Organization","name":"3DPARTS","url":"https://3dparts.es/"},"publisher":{"@type":"Organization","name":"3DPARTS"},
         "image":f"https://3dparts.es/assets/img/{a['img'].replace('.webp','.webp')}","mainEntityOfPage":url}
     body=f'''<article class="article"><div class="wrap">
 <div class="crumbs"><a href="../index.html">Inicio</a> / <a href="index.html">Blog</a> / {a["cat"]}</div>
 <h1>{a["title"]}</h1>
-<div class="meta">{a["cat"].upper()} · 9 DE DICIEMBRE DE 2026 · 3DPARTS</div>
+<div class="meta">{a["cat"].upper()} · {fecha(d)} · 3DPARTS</div>
 <p class="lead" style="margin-top:22px">{a["lead"]}</p>
 <img src="../assets/img/{a["img"]}" alt="{a["alt"]}" width="760" height="600" loading="lazy">
 {a["body"]}
@@ -142,7 +151,8 @@ idx=f'''<section class="article"><div class="wrap" style="max-width:var(--wrap)"
 <div class="cards" style="margin-top:40px">{"".join(cards)}</div></div></section>'''
 page("blog/index.html","Blog de repuestos e impresión 3D · 3DPARTS","Guías para conseguir repuestos descatalogados de electrodomésticos y coche, y para organizar tu casa con piezas impresas en 3D.","https://3dparts.es/blog/",idx,"../")
 
-urls=["https://3dparts.es/","https://3dparts.es/blog/"]+[f"https://3dparts.es/blog/{a['slug']}.html" for a in ARTS]
-open(os.path.join(SITE,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>2026-12-09</lastmod></url>\n" for u in urls)+"</urlset>\n")
+ult=max(a.get("date","2026-12-09") for a in ARTS)
+urls=[("https://3dparts.es/",ult),("https://3dparts.es/blog/",ult)]+[(f"https://3dparts.es/blog/{a['slug']}.html",a.get("date","2026-12-09")) for a in ARTS]
+open(os.path.join(SITE,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u,d in urls)+"</urlset>\n")
 open(os.path.join(SITE,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://3dparts.es/sitemap.xml\n")
 print("ok")

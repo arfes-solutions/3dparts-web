@@ -42,9 +42,10 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 - [ ] Probar en un móvil Android real (rendimiento del 3D).
 - [x] Desplegar en Cloudflare Pages: proyecto `3dparts`, conectado a este repo de GitHub (salida `site/`, sin build). `main` → https://3dparts.pages.dev; cada rama tiene su vista previa en `<rama>.3dparts.pages.dev`.
 - [x] Dominio 3dparts.es (registrado en DonDominio, DNS en Cloudflare) conectado al proyecto `3dparts`, con www.
-- [ ] Alta en Google Search Console y envío de `sitemap.xml`.
+
 - [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
-- [ ] Más artículos del blog (un repuesto concreto por artículo funciona mejor para SEO).
+- [ ] Más artículos del blog (un repuesto concreto por artículo funciona mejor para SEO). Los nuevos van en `tools/articulos_*.py` con su fecha; luego `python3 tools/build_blog.py`.
+- [x] Alta en Google Search Console (propiedad de dominio) y sitemap enviado.
 
 ## Normas a recordar
 
