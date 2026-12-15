@@ -66,7 +66,13 @@ ACC=$(curl -s https://api.cloudflare.com/client/v4/accounts | python3 -c "import
 curl -s -X POST https://api.cloudflare.com/client/v4/accounts/$ACC/pages/projects/3dparts/deployments --form-string branch=main
 ```
 
-- Espera a que `https://3dparts.es/blog/<slug>.html` responda 200 para cada artículo nuevo (máximo unos 5 minutos).
+- Comprueba cada artículo nuevo por su **título**, no por el código 200: la web devuelve la portada con 200
+  para cualquier dirección que no existe. Las direcciones van sin `.html` (Cloudflare redirige el `.html`).
+  Espera como mucho unos 5 minutos:
+
+```
+curl -sL "https://3dparts.es/blog/<slug>?v=$RANDOM" | grep -o "<title>[^<]*"
+```
 
 ## 5. Resumen final
 

@@ -2,13 +2,13 @@ import os, json, html
 SITE=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"site")
 HEADER='''<header class="top solid" id="top">
   <a class="brand" href="{root}"><i></i>3DPARTS</a>
-  <nav class="nav"><a href="{root}#piezas">Piezas</a><a href="{root}#letrero">Letreros</a><a href="{root}#a-medida">A medida</a><a href="{root}blog/index.html">Blog</a><a class="btn" href="{root}#a-medida">Pedir presupuesto</a></nav>
+  <nav class="nav"><a href="{root}#piezas">Piezas</a><a href="{root}#letrero">Letreros</a><a href="{root}#a-medida">A medida</a><a href="{root}blog/">Blog</a><a class="btn" href="{root}#a-medida">Pedir presupuesto</a></nav>
 </header>'''
 FOOTER='''<footer><div class="wrap">
   <div class="foot-big" aria-hidden="true">3DPARTS</div>
   <div class="foot-grid">
     <div><h4>3DPARTS</h4><p style="max-width:360px">Piezas, repuestos y regalos impresos en 3D bajo pedido. Hecho en Bizkaia, capa a capa.</p></div>
-    <div><h4>Tienda</h4><a href="{root}#piezas">Piezas</a><a href="{root}#letrero">Letreros</a><a href="{root}#a-medida">A medida</a><a href="{root}blog/index.html">Blog</a></div>
+    <div><h4>Tienda</h4><a href="{root}#piezas">Piezas</a><a href="{root}#letrero">Letreros</a><a href="{root}#a-medida">A medida</a><a href="{root}blog/">Blog</a></div>
     <div><h4>Contacto</h4><a href="mailto:contacto@3dparts.es">contacto@3dparts.es</a><a href="https://es.wallapop.com/user/shortsf-484387609" target="_blank" rel="noopener">Wallapop</a><a href="{root}#a-medida">Pedir a medida</a></div>
   </div>
   <div class="legal"><span>© 2026 3DPARTS</span><span>Web de <a href="https://arfessolutions.com" target="_blank" rel="noopener">Arfes Solutions</a></span></div>
@@ -130,13 +130,13 @@ ARTS.sort(key=lambda a:a.get("date","2026-12-09"), reverse=True)
 
 cards=[]
 for a in ARTS:
-    url=f"https://3dparts.es/blog/{a['slug']}.html"
+    url=f"https://3dparts.es/blog/{a['slug']}"
     d=a.get("date","2026-12-09")
     ld={"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],"datePublished":d,"dateModified":d,
         "author":{"@type":"Organization","name":"3DPARTS","url":"https://3dparts.es/"},"publisher":{"@type":"Organization","name":"3DPARTS"},
         "image":f"https://3dparts.es/assets/img/{a['img'].replace('.webp','.webp')}","mainEntityOfPage":url}
     body=f'''<article class="article"><div class="wrap">
-<div class="crumbs"><a href="../index.html">Inicio</a> / <a href="index.html">Blog</a> / {a["cat"]}</div>
+<div class="crumbs"><a href="../">Inicio</a> / <a href="./">Blog</a> / {a["cat"]}</div>
 <h1>{a["title"]}</h1>
 <div class="meta">{a["cat"].upper()} · {fecha(d)} · 3DPARTS</div>
 <p class="lead" style="margin-top:22px">{a["lead"]}</p>
@@ -147,16 +147,16 @@ for a in ARTS:
 <a class="btn" href="../#a-medida">Pedir presupuesto</a></div>
 </div></article>'''
     page(f"blog/{a['slug']}.html", a["title"]+" · 3DPARTS", a["desc"], url, body, "../", ld)
-    cards.append(f'<a class="card" href="{a["slug"]}.html"><span class="label">{a["cat"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p><span class="go">Leer guía →</span></a>')
+    cards.append(f'<a class="card" href="{a["slug"]}"><span class="label">{a["cat"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p><span class="go">Leer guía →</span></a>')
 
 idx=f'''<section class="article"><div class="wrap" style="max-width:var(--wrap)">
-<div class="crumbs"><a href="../index.html">Inicio</a> / Blog</div>
+<div class="crumbs"><a href="../">Inicio</a> / Blog</div>
 <h1>Guías y repuestos</h1><p class="lead">Cómo conseguir piezas que ya no se venden y cómo sacarle partido a la impresión 3D en casa.</p>
 <div class="cards" style="margin-top:40px">{"".join(cards)}</div></div></section>'''
 page("blog/index.html","Blog de repuestos e impresión 3D · 3DPARTS","Guías para conseguir repuestos descatalogados de electrodomésticos y coche, y para organizar tu casa con piezas impresas en 3D.","https://3dparts.es/blog/",idx,"../")
 
 ult=max(a.get("date","2026-12-09") for a in ARTS)
-urls=[("https://3dparts.es/",ult),("https://3dparts.es/blog/",ult)]+[(f"https://3dparts.es/blog/{a['slug']}.html",a.get("date","2026-12-09")) for a in ARTS]
+urls=[("https://3dparts.es/",ult),("https://3dparts.es/blog/",ult)]+[(f"https://3dparts.es/blog/{a['slug']}",a.get("date","2026-12-09")) for a in ARTS]
 open(os.path.join(SITE,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u,d in urls)+"</urlset>\n")
 open(os.path.join(SITE,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://3dparts.es/sitemap.xml\n")
 print("ok")
