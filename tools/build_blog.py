@@ -119,9 +119,13 @@ ARTS=[
 MESES=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"]
 def fecha(d):
     y,m,dd=d.split("-"); return f"{int(dd)} DE {MESES[int(m)-1]} DE {y}"
-import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from articulos_dic2026 import ARTS as NUEVOS
-ARTS += NUEVOS
+# Artículos nuevos: cada archivo tools/articulos_*.py define una lista ARTS
+import glob, importlib.util
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"articulos_*.py"))):
+    spec=importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    ARTS += m.ARTS
+slugs=[a["slug"] for a in ARTS]
+assert len(slugs)==len(set(slugs)), "slug repetido"
 ARTS.sort(key=lambda a:a.get("date","2026-12-09"), reverse=True)
 
 cards=[]

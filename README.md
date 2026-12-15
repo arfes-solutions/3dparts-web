@@ -20,7 +20,9 @@ piezas/          Diseño paramétrico de las piezas que se venden
   LEEME.md       Ajustes de impresión de cada pieza
 tools/
   prep_models.py Regenera site/assets/models.js desde piezas/geo.py
-  build_blog.py  Regenera site/blog/*.html, sitemap.xml y robots.txt
+  build_blog.py  Regenera site/blog/*.html, sitemap.xml y robots.txt (artículos nuevos en articulos_*.py)
+  SEMANAL.md     Pasos de la tarea semanal que escribe y publica los artículos
+  temas.md       Lista de temas pendientes y publicados del blog
 ```
 
 Dependencias Python: `pip install trimesh manifold3d shapely matplotlib pillow numpy scipy fonttools brotli`
@@ -43,7 +45,7 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 - [x] Desplegar en Cloudflare Pages: proyecto `3dparts`, conectado a este repo de GitHub (salida `site/`, sin build). `main` → https://3dparts.pages.dev; cada rama tiene su vista previa en `<rama>.3dparts.pages.dev`.
 - [x] Dominio 3dparts.es (registrado en DonDominio, DNS en Cloudflare) conectado al proyecto `3dparts`, con www.
 - [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
-- [ ] Más artículos del blog (un repuesto concreto por artículo funciona mejor para SEO). Los nuevos van en `tools/articulos_*.py` con su fecha; luego `python3 tools/build_blog.py`.
+- [x] Blog automático: tarea programada semanal que sigue `tools/SEMANAL.md` y saca los temas de `tools/temas.md` (2 artículos por semana). Para proponer temas, añádelos arriba en `tools/temas.md`.
 - [x] Alta en Google Search Console (propiedad de dominio) y sitemap enviado.
 
 ## Normas a recordar

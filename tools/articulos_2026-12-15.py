@@ -1,4 +1,4 @@
-"""Artículos del blog publicados el 15 de diciembre de 2026 (los carga build_blog.py)."""
+"""Artículos publicados el 15 de diciembre de 2026 (los carga build_blog.py)."""
 
 ARTS = [
  dict(slug="soporte-balda-puerta-frigorifico-roto", cat="Electrodomésticos", date="2026-12-15",
