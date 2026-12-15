@@ -20,7 +20,7 @@ o envío a toda España por Wallapop. Contacto: contacto@3dparts.es. Impresora E
 
 ## 2. Escribir los artículos
 
-Crea `tools/articulos_AAAA-MM-DD.py` (fecha de hoy) con una lista `ARTS` igual que
+Crea `tools/articulos_AAAA-MM-DD.py` (fecha de hoy; si ya existe, `tools/articulos_AAAA-MM-DD-b.py`) con una lista `ARTS` igual que
 `tools/articulos_2026-12-15.py`. Cada artículo tiene:
 
 - `slug`: minúsculas, sin tildes, con guiones, que contenga lo que la gente busca.
