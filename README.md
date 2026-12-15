@@ -39,10 +39,9 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 - [x] Sin WhatsApp: los pedidos van por correo (`mailto:` con asunto y mensaje rellenos; `EMAIL` en `site/assets/app.js`).
 - [x] Enlace al perfil de Wallapop (`WALLAPOP` en el mismo archivo).
 - [x] Correo contacto@3dparts.es → arfessolutions@gmail.com (Cloudflare Email Routing, SPF de Cloudflare).
-- [ ] Probar en un móvil Android real (rendimiento del 3D).
+- [x] Probado en un móvil Android real: va bien.
 - [x] Desplegar en Cloudflare Pages: proyecto `3dparts`, conectado a este repo de GitHub (salida `site/`, sin build). `main` → https://3dparts.pages.dev; cada rama tiene su vista previa en `<rama>.3dparts.pages.dev`.
 - [x] Dominio 3dparts.es (registrado en DonDominio, DNS en Cloudflare) conectado al proyecto `3dparts`, con www.
-
 - [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
 - [ ] Más artículos del blog (un repuesto concreto por artículo funciona mejor para SEO). Los nuevos van en `tools/articulos_*.py` con su fecha; luego `python3 tools/build_blog.py`.
 - [x] Alta en Google Search Console (propiedad de dominio) y sitemap enviado.
