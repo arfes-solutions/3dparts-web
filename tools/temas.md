@@ -6,8 +6,6 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 
 ## Pendientes
 
-- Tapa del depósito de sal del lavavajillas rota o perdida (Electrodomésticos)
-- Tirador o asa del cajón de verduras del frigorífico roto (Electrodomésticos)
 - Pestaña o bisagra de la tapa del cajetín de detergente de la lavadora (Electrodomésticos)
 - Clip o enganche del depósito de la aspiradora roto (Electrodomésticos)
 - Soporte de pared para la aspiradora escoba (Hogar)
@@ -36,3 +34,5 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 - 2026-12-15 · topes-persiana-rotos
 - 2026-12-15 · conteras-regatones-silla
 - 2026-12-15 · impresion-3d-bizkaia
+- 2026-12-15 · tapa-deposito-sal-lavavajillas
+- 2026-12-15 · tirador-cajon-verduras-frigorifico-roto
