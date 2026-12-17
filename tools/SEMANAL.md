@@ -81,6 +81,7 @@ En español, corto:
 - Los títulos publicados, con sus enlaces.
 - Los temas que se han añadido a la lista.
 - Cuántos temas quedan en «Pendientes». Si quedan menos de 6, dilo para que Iñigo añada ideas.
+- Clics de la semana en la web: ejecuta `CLOUDFLARE_ACCOUNT_ID=<id de la cuenta> bash tools/clics.sh 7` (el id sale de `GET /accounts`). Di en una línea cuántos «Pedir», pedidos enviados, Wallapop y correo hubo, y qué producto o artículo destaca. Si no hubo ninguno, dilo sin más.
 - Cualquier problema (no se pudo publicar, falló Cloudflare…), al principio del resumen.
 
 Si falla algo antes de publicar, no dejes nada a medias en `main`: o se publica todo bien o no se sube nada.

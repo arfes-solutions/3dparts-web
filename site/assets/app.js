@@ -132,8 +132,10 @@ form.addEventListener("submit", async (e) => {
     const r = await fetch("/api/pedido", { method: "POST", body: datos });
     const res = await r.json().catch(() => ({}));
     if (!r.ok || !res.ok) throw new Error(res.error || "No se ha podido enviar.");
-    form.reset(); infoFotos(); abierto = Date.now();
+    const origenEnviado = $("#cOrigen").value;
+    form.reset(); $("#cOrigen").value = "Formulario a medida"; infoFotos(); abierto = Date.now();
     aviso("¡Recibido! Te contestamos por correo lo antes posible.", "ok");
+    window.cuentaClic?.("pedido_enviado", origenEnviado);
   } catch (err) {
     aviso(`${err.message} Si sigue fallando, escríbenos a ${EMAIL}.`, "err");
   } finally {

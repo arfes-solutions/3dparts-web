@@ -29,6 +29,7 @@ def page(path, title, desc, canonical, body, root, jsonld=None, og_img="https://
 {HEADER.format(root=root if root else '')}
 <main>{body}</main>
 {FOOTER.format(root=root)}
+<script src="{root}assets/clics.js" defer></script>
 </body></html>'''
     full=os.path.join(SITE,path); os.makedirs(os.path.dirname(full),exist_ok=True); open(full,'w').write(out)
 
