@@ -16,9 +16,7 @@ const seg = (t, a, b) => clamp((t - a) / (b - a));
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = () => innerWidth <= 820;
 
-/* ---------------- enlaces correo / Wallapop ---------------- */
-const mail = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-$$("[data-mail]").forEach((a) => { a.href = mail(a.dataset.mail, a.dataset.mail + "."); });
+/* ---------------- enlaces Wallapop ---------------- */
 $$("[data-wallapop]").forEach((a) => { a.href = WALLAPOP; a.target = "_blank"; a.rel = "noopener"; });
 
 /* ---------------- scroll suave ---------------- */
@@ -61,6 +59,7 @@ const LIGHTS = {
   pink: ["#ffe6f1", "#ff5fa2", "rgba(255,95,162,.45)", "LED rosa"],
 };
 const sign = { text: "", light: "warm", size: 20, price: 29 };
+let signOrderText = "";
 const stage = $("#signStage"), signText = $("#signText");
 function paintSign() {
   const [core, glow, soft, name] = LIGHTS[sign.light];
@@ -73,7 +72,7 @@ function paintSign() {
   const box = stage.clientWidth - (innerWidth < 560 ? 70 : 120);
   let fs = parseFloat(getComputedStyle(signText).fontSize);
   while (signText.scrollWidth > box && fs > 16) { fs -= 2; signText.style.fontSize = fs + "px"; }
-  $("#signOrder").href = mail(`Letrero luminoso "${signText.textContent}"`, `Hola, quiero un letrero luminoso: "${signText.textContent}", ${sign.size} cm, ${name} (${sign.price} €).`);
+  signOrderText = `Hola, quiero un letrero luminoso: "${signText.textContent}", ${sign.size} cm, ${name} (${sign.price} €).`;
 }
 $("#signInput").addEventListener("input", (e) => { sign.text = e.target.value; paintSign(); });
 $$("#lightChips .chip").forEach((b) => b.addEventListener("click", () => {
@@ -85,13 +84,62 @@ $$("#sizeChips .chip").forEach((b) => b.addEventListener("click", () => {
 addEventListener("resize", paintSign);
 paintSign();
 
-/* ---------------- formulario a medida ---------------- */
-const customMsg = () => `Hola, necesito una pieza a medida.\n· Tipo: ${$("#cType").value}\n· Marca y modelo: ${$("#cModel").value || "-"}\n· Pieza: ${$("#cDesc").value || "-"}\n· Nombre: ${$("#cName").value || "-"}\n· Localidad: ${$("#cZone").value || "-"}\n(Te adjunto la foto con la regla)`;
-const syncCustom = () => ($("#customSend").href = mail(`Pieza a medida: ${$("#cType").value}`, customMsg()));
-$("#customForm").addEventListener("input", syncCustom);
-$("#customForm").addEventListener("change", syncCustom);
-$("#customForm").addEventListener("submit", (e) => { e.preventDefault(); $("#customSend").click(); });
-syncCustom();
+/* ---------------- formulario de pedido ---------------- */
+// Los botones «Pedir» rellenan el formulario y bajan hasta él
+function irAlFormulario(tipo, texto, origen) {
+  $("#cType").value = tipo;
+  $("#cDesc").value = texto;
+  $("#cOrigen").value = origen;
+  const f = $("#a-medida");
+  lenis ? lenis.scrollTo(f, { duration: 1.4 }) : f.scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => $("#cEmail").focus({ preventScroll: true }), 1500);
+}
+$$("[data-mail]").forEach((a) => {
+  a.href = "#a-medida";
+  a.addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); irAlFormulario("Pieza del catálogo", a.dataset.mail + ".", a.dataset.mail); });
+});
+$("#signOrder").addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); irAlFormulario("Letrero luminoso", signOrderText, "Configurador de letreros"); });
+
+const form = $("#customForm"), estado = $("#customStatus"), enviar = $("#customSend"), fotosIn = $("#cFotos");
+let abierto = Date.now();
+const infoFotos = () => {
+  const n = fotosIn.files.length;
+  $("#cFotosInfo").textContent = n > 3 ? "Solo se enviarán las 3 primeras fotos." : n ? `${n} foto${n > 1 ? "s" : ""} lista${n > 1 ? "s" : ""}.` : "Hasta 3 fotos. Opcional, pero nos ayuda mucho.";
+};
+fotosIn.addEventListener("change", infoFotos);
+// Reduce las fotos del móvil a 1600 px en JPEG para que el envío sea rápido
+async function reducir(file) {
+  try {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+    return blob ? new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch { return file; }
+}
+const aviso = (t, tipo = "") => { estado.textContent = t; estado.className = "note " + tipo; };
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!$("#cDesc").value.trim()) { aviso("Cuéntanos un poco qué pieza necesitas.", "err"); $("#cDesc").focus(); return; }
+  if (!$("#cEmail").value.trim() || !$("#cEmail").checkValidity()) { aviso("Pon tu correo para que podamos contestarte.", "err"); $("#cEmail").focus(); return; }
+  enviar.disabled = true; enviar.textContent = "Enviando…"; aviso("Enviando tu pedido…");
+  try {
+    const datos = new FormData(form);
+    datos.set("t", String(abierto));
+    for (const f of [...fotosIn.files].slice(0, 3)) datos.append("fotos", await reducir(f));
+    const r = await fetch("/api/pedido", { method: "POST", body: datos });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || !res.ok) throw new Error(res.error || "No se ha podido enviar.");
+    form.reset(); infoFotos(); abierto = Date.now();
+    aviso("¡Recibido! Te contestamos por correo lo antes posible.", "ok");
+  } catch (err) {
+    aviso(`${err.message} Si sigue fallando, escríbenos a ${EMAIL}.`, "err");
+  } finally {
+    enviar.disabled = false; enviar.textContent = "Enviar pedido";
+  }
+});
 
 /* ---------------- apariciones ---------------- */
 if (!REDUCE) {

@@ -155,6 +155,14 @@ idx=f'''<section class="article"><div class="wrap" style="max-width:var(--wrap)"
 <div class="cards" style="margin-top:40px">{"".join(cards)}</div></div></section>'''
 page("blog/index.html","Blog de repuestos e impresión 3D · 3DPARTS","Guías para conseguir repuestos descatalogados de electrodomésticos y coche, y para organizar tu casa con piezas impresas en 3D.","https://3dparts.es/blog/",idx,"../")
 
+# Portada: las 3 últimas guías
+INI, FIN = "<!-- ULTIMOS-ARTICULOS: lo rellena tools/build_blog.py -->", "<!-- /ULTIMOS-ARTICULOS -->"
+home_path = os.path.join(SITE, "index.html"); home = open(home_path).read()
+assert INI in home and FIN in home, "faltan las marcas ULTIMOS-ARTICULOS en site/index.html"
+ult3 = "".join(f'        <a class="card reveal" href="blog/{a["slug"]}"><span class="label">{a["cat"]}</span><h3>{a["title"]}</h3><p>{a["desc"]}</p><span class="go">Leer guía →</span></a>\n' for a in ARTS[:3])
+home = home[:home.index(INI)+len(INI)] + "\n" + ult3 + "        " + home[home.index(FIN):]
+open(home_path, "w").write(home)
+
 ult=max(a.get("date","2026-12-09") for a in ARTS)
 urls=[("https://3dparts.es/",ult),("https://3dparts.es/blog/",ult)]+[(f"https://3dparts.es/blog/{a['slug']}",a.get("date","2026-12-09")) for a in ARTS]
 open(os.path.join(SITE,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u,d in urls)+"</urlset>\n")

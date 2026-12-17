@@ -1,0 +1,13 @@
+name = "3dparts-pedidos"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# DESTINO (el correo donde llegan los pedidos) está puesto en el panel de Cloudflare:
+# Workers → 3dparts-pedidos → Settings → Variables. keep_vars hace que deploy no lo borre.
+# Tiene que ser una dirección verificada en Email Routing de 3dparts.es.
+keep_vars = true
+
+[[send_email]]
+name = "CORREO"

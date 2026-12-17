@@ -140,6 +140,11 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
 .step p{font-size:13.5px;margin-top:6px}
 .custom .panel .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .note{font-size:12px;color:var(--muted)}
+.note.ok{color:#7ddc9b}.note.err{color:#ff8a65}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.field input[type=file]{padding:12px;font-size:13px}
+#customSend{border:0;cursor:pointer;font:inherit}
+#customSend[disabled]{opacity:.6;cursor:wait}
 @media (max-width:900px){.custom{grid-template-columns:1fr}.custom .panel .row{grid-template-columns:1fr}}
 
 /* marquee */
@@ -305,7 +310,7 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
               <button class="chip" aria-pressed="true" data-size="20" data-price="29">20 cm · 29 €</button>
             </div></div>
           <div class="total"><span class="label" style="color:var(--muted)">Total con LED</span><b id="signPrice">29 €</b></div>
-          <a class="btn" id="signOrder">Pedir este letrero por correo</a>
+          <a class="btn" id="signOrder" href="#a-medida">Pedir este letrero</a>
         </div>
       </div>
     </div>
@@ -324,19 +329,25 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
           <div class="step reveal"><div class="n">02</div><div><h3>La diseñamos en 3D</h3><p>Te confirmamos medidas, material y precio antes de imprimir. Sin sorpresas.</p></div></div>
           <div class="step reveal"><div class="n">03</div><div><h3>La imprimimos y te la llevamos</h3><p>En mano en Bizkaia o por envío. Si no encaja a la primera, la ajustamos.</p></div></div>
         </div>
-        <form class="panel reveal" id="customForm">
+        <form class="panel reveal" id="customForm" novalidate>
           <div class="row">
             <div class="field"><label for="cType">¿Qué necesitas?</label>
-              <select id="cType"><option>Repuesto de electrodoméstico</option><option>Pieza de coche o moto</option><option>Simracing</option><option>Inserto para juego de mesa</option><option>Otra cosa</option></select></div>
-            <div class="field"><label for="cModel">Marca y modelo</label><input id="cModel" placeholder="Ej.: Bosch SMS4HVI33E"></div>
+              <select id="cType" name="tipo"><option>Repuesto de electrodoméstico</option><option>Pieza de coche o moto</option><option>Pieza para casa</option><option>Simracing</option><option>Inserto para juego de mesa</option><option>Pieza del catálogo</option><option>Letrero luminoso</option><option>Otra cosa</option></select></div>
+            <div class="field"><label for="cModel">Marca y modelo</label><input id="cModel" name="modelo" placeholder="Ej.: Bosch SMS4HVI33E"></div>
           </div>
-          <div class="field"><label for="cDesc">Cuéntanos qué pieza es</label><textarea id="cDesc" placeholder="Ej.: rueda de la cesta de abajo, se ha partido el eje"></textarea></div>
+          <div class="field"><label for="cDesc">Cuéntanos qué pieza es</label><textarea id="cDesc" name="desc" required placeholder="Ej.: rueda de la cesta de abajo, se ha partido el eje"></textarea></div>
+          <div class="field"><label for="cFotos">Fotos de la pieza (mejor con una regla al lado)</label>
+            <input id="cFotos" type="file" accept="image/*" multiple>
+            <p class="note" id="cFotosInfo" style="margin-top:8px">Hasta 3 fotos. Opcional, pero nos ayuda mucho.</p></div>
           <div class="row">
-            <div class="field"><label for="cName">Tu nombre</label><input id="cName" autocomplete="name"></div>
-            <div class="field"><label for="cZone">Localidad</label><input id="cZone" placeholder="Ej.: Getxo"></div>
+            <div class="field"><label for="cName">Tu nombre</label><input id="cName" name="nombre" autocomplete="name"></div>
+            <div class="field"><label for="cZone">Localidad</label><input id="cZone" name="zona" placeholder="Ej.: Getxo"></div>
           </div>
-          <a class="btn" id="customSend">Enviar por correo</a>
-          <p class="note">Se abrirá tu correo con el mensaje listo. Adjunta la foto de la pieza antes de enviarlo.</p>
+          <div class="field"><label for="cEmail">Tu correo, para contestarte</label><input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com"></div>
+          <div class="trampa" aria-hidden="true"><label for="cWeb">No rellenes esto</label><input id="cWeb" name="web" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="origen" id="cOrigen" value="Formulario a medida">
+          <button class="btn" type="submit" id="customSend">Enviar pedido</button>
+          <p class="note" id="customStatus" role="status" aria-live="polite">Te contestamos por correo con medidas y precio antes de imprimir nada. Solo usamos tus datos para responder a tu pedido y no se los pasamos a nadie.</p>
         </form>
       </div>
     </div>
@@ -350,9 +361,11 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
         <p>Cómo conseguir piezas que ya no se venden y cómo sacarle partido a la impresión 3D en casa.</p>
       </div>
       <div class="cards">
-        <a class="card reveal" href="blog/rueda-cesta-lavavajillas-rota"><span class="label">Electrodomésticos</span><h3>Rueda de la cesta del lavavajillas rota: cómo conseguir el repuesto</h3><p>Qué medir, qué material aguanta el calor y por qué no hace falta cambiar la cesta entera.</p><span class="go">Leer guía →</span></a>
-        <a class="card reveal" href="blog/clips-tapizado-coche-descatalogados"><span class="label">Coche</span><h3>Clips y embellecedores de coche descatalogados: repuesto en 3D</h3><p>Cuando el concesionario no lo tiene o te pide un dineral por un trozo de plástico.</p><span class="go">Leer guía →</span></a>
-        <a class="card reveal" href="blog/que-es-gridfinity"><span class="label">Organización</span><h3>Qué es Gridfinity y cómo ordenar tus cajones con él</h3><p>El sistema modular de rejilla de 42 mm que se ha hecho viral entre los makers.</p><span class="go">Leer guía →</span></a>
+        <!-- ULTIMOS-ARTICULOS: lo rellena tools/build_blog.py -->
+        <a class="card reveal" href="blog/tapa-deposito-sal-lavavajillas"><span class="label">Electrodomésticos</span><h3>Tapa del depósito de sal del lavavajillas rota o perdida</h3><p>La tapa de rosca del depósito de sal del lavavajillas se ha partido, no cierra o se ha perdido. Para qué sirve, qué pasa si falta y cómo conseguir otra.</p><span class="go">Leer guía →</span></a>
+        <a class="card reveal" href="blog/tirador-cajon-verduras-frigorifico-roto"><span class="label">Electrodomésticos</span><h3>Tirador del cajón de verduras del frigorífico roto</h3><p>Se ha partido el tirador o el asa del cajón de verduras de la nevera y el recambio es el cajón entero. Qué opciones tienes y cómo reponer solo el tirador.</p><span class="go">Leer guía →</span></a>
+        <a class="card reveal" href="blog/soporte-balda-puerta-frigorifico-roto"><span class="label">Electrodomésticos</span><h3>Soporte de la balda de la puerta del frigorífico roto: cómo arreglarlo</h3><p>Se ha partido la pestaña o el soporte que sujeta la balda de la puerta de la nevera. Qué opciones tienes, qué medir y cómo conseguir la pieza impresa en 3D.</p><span class="go">Leer guía →</span></a>
+        <!-- /ULTIMOS-ARTICULOS -->
       </div>
     </div>
   </section>
