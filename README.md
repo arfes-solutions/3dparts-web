@@ -46,7 +46,7 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 - [x] Correo contacto@3dparts.es → tu Gmail (Cloudflare Email Routing, SPF de Cloudflare).
 - [x] Probado en un móvil Android real: va bien.
 - [x] Desplegar en Cloudflare Pages: proyecto `3dparts`, conectado a este repo de GitHub (salida `site/`, sin build). `main` → https://3dparts.pages.dev; cada rama tiene su vista previa en `<rama>.3dparts.pages.dev`.
-- [x] Dominio 3dparts.es (registrado en DonDominio, DNS en Cloudflare) conectado al proyecto `3dparts`, con www.
+- [x] Dominio 3dparts.es (registrado en DonDominio, DNS en Cloudflare) conectado al proyecto `3dparts`, www.3dparts.es redirige (301) a 3dparts.es con una Redirect Rule de Cloudflare.
 - [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
 - [x] Blog automático: tarea programada semanal que sigue `tools/SEMANAL.md` y saca los temas de `tools/temas.md` (2 artículos por semana). Para proponer temas, añádelos arriba en `tools/temas.md`.
 - [x] Alta en Google Search Console (propiedad de dominio) y sitemap enviado.
