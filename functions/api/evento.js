@@ -1,5 +1,5 @@
 // /api/evento: cuenta clics en los botones importantes (Pedir, Wallapop, correo...).
-// Se guardan en Workers Analytics Engine (dataset 3dparts_clics, binding CLICS del proyecto de Pages).
+// Se guardan en Workers Analytics Engine (dataset clics_3dparts, binding CLICS del proyecto de Pages).
 // No guarda IPs ni nada que identifique a la persona: solo qué botón, en qué página y el país.
 const PERMITIDOS = /^https:\/\/((www\.)?3dparts\.es|([a-z0-9-]+\.)?3dparts\.pages\.dev)$/;
 const EVENTOS = new Set(["pedir", "letrero", "ir_a_pedido", "pedido_enviado", "wallapop", "correo"]);

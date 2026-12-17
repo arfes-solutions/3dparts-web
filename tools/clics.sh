@@ -12,9 +12,9 @@ AUTH=()
 sql() { curl -s "${AUTH[@]}" "$URL" --data-binary "$1 FORMAT TabSeparated"; }
 
 echo "== Clics de los últimos $DIAS días, por botón =="
-sql "SELECT blob1 AS evento, SUM(_sample_interval) AS clics FROM 3dparts_clics
+sql "SELECT blob1 AS evento, SUM(_sample_interval) AS clics FROM clics_3dparts
      WHERE timestamp > NOW() - INTERVAL '$DIAS' DAY GROUP BY evento ORDER BY clics DESC"
 echo
 echo "== Detalle (botón · qué · página · país) =="
-sql "SELECT blob1, blob2, blob3, blob4, SUM(_sample_interval) AS clics FROM 3dparts_clics
+sql "SELECT blob1, blob2, blob3, blob4, SUM(_sample_interval) AS clics FROM clics_3dparts
      WHERE timestamp > NOW() - INTERVAL '$DIAS' DAY GROUP BY blob1, blob2, blob3, blob4 ORDER BY clics DESC LIMIT 40"

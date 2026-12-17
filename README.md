@@ -50,7 +50,7 @@ La impresión capa a capa es un plano de recorte (`clippingPlanes`) + cara trase
 - [ ] Sustituir los renders del catálogo por fotos reales cuando estén impresas.
 - [x] Blog automático: tarea programada semanal que sigue `tools/SEMANAL.md` y saca los temas de `tools/temas.md` (2 artículos por semana). Para proponer temas, añádelos arriba en `tools/temas.md`.
 - [x] Alta en Google Search Console (propiedad de dominio) y sitemap enviado.
-- [x] Contador de clics (sin cookies): `site/assets/clics.js` → `functions/api/evento.js` → Analytics Engine (`3dparts_clics`). Cuenta «Pedir», letrero, «Pedir presupuesto», pedidos enviados, Wallapop y correo. Ver con `tools/clics.sh [días]`; sale también en el resumen semanal.
+- [x] Contador de clics (sin cookies): `site/assets/clics.js` → `functions/api/evento.js` → Analytics Engine (`clics_3dparts`). Cuenta «Pedir», letrero, «Pedir presupuesto», pedidos enviados, Wallapop y correo. Ver con `tools/clics.sh [días]`; sale también en el resumen semanal.
 
 ## Normas a recordar
 
