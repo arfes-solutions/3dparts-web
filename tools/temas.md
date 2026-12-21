@@ -6,8 +6,6 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 
 ## Pendientes
 
-- Pestaña o bisagra de la tapa del cajetín de detergente de la lavadora (Electrodomésticos)
-- Clip o enganche del depósito de la aspiradora roto (Electrodomésticos)
 - Soporte de pared para la aspiradora escoba (Hogar)
 - Recogedor de cinta de persiana: tapa y piezas de plástico rotas (Hogar)
 - Pie o taco nivelador de mueble o lavadora perdido (Hogar)
@@ -36,3 +34,5 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 - 2026-12-15 · impresion-3d-bizkaia
 - 2026-12-15 · tapa-deposito-sal-lavavajillas
 - 2026-12-15 · tirador-cajon-verduras-frigorifico-roto
+- 2026-12-21 · tapa-cajetin-detergente-lavadora-rota
+- 2026-12-21 · clip-deposito-aspiradora-roto
