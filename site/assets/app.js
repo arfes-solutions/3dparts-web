@@ -101,6 +101,8 @@ $$("[data-mail]").forEach((a) => {
 $("#signOrder").addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); irAlFormulario("Letrero luminoso", signOrderText, "Configurador de letreros"); });
 
 const form = $("#customForm"), estado = $("#customStatus"), enviar = $("#customSend"), fotosIn = $("#cFotos");
+const desdeWallapop = new URLSearchParams(location.search).get("desde") === "wallapop";
+if (desdeWallapop) { $("#cOrigen").value = "Wallapop"; }
 let abierto = Date.now();
 const infoFotos = () => {
   const n = fotosIn.files.length;
@@ -133,7 +135,7 @@ form.addEventListener("submit", async (e) => {
     const res = await r.json().catch(() => ({}));
     if (!r.ok || !res.ok) throw new Error(res.error || "No se ha podido enviar.");
     const origenEnviado = $("#cOrigen").value;
-    form.reset(); $("#cOrigen").value = "Formulario a medida"; infoFotos(); abierto = Date.now();
+    form.reset(); $("#cOrigen").value = desdeWallapop ? "Wallapop" : "Formulario a medida"; infoFotos(); abierto = Date.now();
     aviso("¡Recibido! Te contestamos por correo lo antes posible.", "ok");
     window.cuentaClic?.("pedido_enviado", origenEnviado);
   } catch (err) {

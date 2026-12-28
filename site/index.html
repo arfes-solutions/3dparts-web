@@ -327,7 +327,7 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
         <div class="steps">
           <div class="step reveal"><div class="n">01</div><div><h3>Foto con una regla al lado</h3><p>De la pieza rota o del hueco donde va. Si tienes calibre, mejor. Y la marca y el modelo del aparato o del coche.</p></div></div>
           <div class="step reveal"><div class="n">02</div><div><h3>La diseñamos en 3D</h3><p>Te confirmamos medidas, material y precio antes de imprimir. Sin sorpresas.</p></div></div>
-          <div class="step reveal"><div class="n">03</div><div><h3>La imprimimos y te la llevamos</h3><p>En mano en Bizkaia o por envío. Si no encaja a la primera, la ajustamos.</p></div></div>
+          <div class="step reveal"><div class="n">03</div><div><h3>La imprimimos y te la llevamos</h3><p>En mano en Bizkaia o por envío. El pago y el envío, por Wallapop. Si no encaja a la primera, la ajustamos.</p></div></div>
         </div>
         <form class="panel reveal" id="customForm" novalidate>
           <div class="row">
@@ -343,11 +343,12 @@ section.block{padding:clamp(90px,14vh,160px) 0;position:relative}
             <div class="field"><label for="cName">Tu nombre</label><input id="cName" name="nombre" autocomplete="name"></div>
             <div class="field"><label for="cZone">Localidad</label><input id="cZone" name="zona" placeholder="Ej.: Getxo"></div>
           </div>
+          <div class="field"><label for="cWallapop">Tu usuario de Wallapop <span style="color:var(--muted)">(si nos has escrito por allí)</span></label><input id="cWallapop" name="wallapop" autocomplete="off" placeholder="Ej.: erik"></div>
           <div class="field"><label for="cEmail">Tu correo, para contestarte</label><input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com"></div>
           <div class="trampa" aria-hidden="true"><label for="cWeb">No rellenes esto</label><input id="cWeb" name="web" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="origen" id="cOrigen" value="Formulario a medida">
           <button class="btn" type="submit" id="customSend">Enviar pedido</button>
-          <p class="note" id="customStatus" role="status" aria-live="polite">Te contestamos por correo con medidas y precio antes de imprimir nada. Solo usamos tus datos para responder a tu pedido y no se los pasamos a nadie.</p>
+          <p class="note" id="customStatus" role="status" aria-live="polite">Te contestamos por correo con medidas y precio antes de imprimir nada. Si va por envío, el pago se hace por Wallapop, con su protección al comprador. Solo usamos tus datos para responder a tu pedido y no se los pasamos a nadie.</p>
         </form>
       </div>
     </div>

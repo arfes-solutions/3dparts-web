@@ -39,6 +39,7 @@ export default {
       desc: limpia(f.get("desc"), 3000),
       nombre: limpia(f.get("nombre"), 80),
       zona: limpia(f.get("zona"), 80),
+      wallapop: limpia(f.get("wallapop"), 80),
       email: limpia(f.get("email"), 120),
     };
     if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(d.email)) return json({ ok: false, error: "Revisa tu correo: hace falta para contestarte." }, 400);
@@ -64,6 +65,7 @@ ${d.desc}
 
 Nombre: ${d.nombre || "-"}
 Localidad: ${d.zona || "-"}
+Wallapop: ${d.wallapop || "-"}
 Correo: ${d.email}
 Fotos adjuntas: ${fotos.length}
 
@@ -78,7 +80,7 @@ Para contestar, dale a «Responder»: va directo al correo del cliente.`;
       const n = nombreArchivo(x.name, i);
       partes.push(`--${frontera}\r\nContent-Type: ${x.type}; name="${n}"\r\nContent-Disposition: attachment; filename="${n}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(bytes)}\r\n`);
     }
-    const asunto = `Pedido web: ${d.tipo || d.origen}${d.nombre ? " · " + d.nombre : ""}`;
+    const asunto = `Pedido web: ${d.tipo || d.origen}${d.nombre ? " · " + d.nombre : ""}${d.wallapop ? " · Wallapop " + d.wallapop : ""}`;
     const raw = [
       `From: ${cabecera("Web 3DPARTS")} <${DE}>`,
       `To: <${env.DESTINO}>`,
