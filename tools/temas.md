@@ -6,8 +6,6 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 
 ## Pendientes
 
-- Soporte de pared para la aspiradora escoba (Hogar)
-- Recogedor de cinta de persiana: tapa y piezas de plástico rotas (Hogar)
 - Pie o taco nivelador de mueble o lavadora perdido (Hogar)
 - Tapa del gancho de remolque del parachoques perdida (Coche)
 - Tapa de la caja de fusibles del coche rota (Coche)
@@ -36,3 +34,5 @@ Iñigo puede poner arriba los que más le interesen: se escogen en orden, de arr
 - 2026-12-15 · tirador-cajon-verduras-frigorifico-roto
 - 2026-12-21 · tapa-cajetin-detergente-lavadora-rota
 - 2026-12-21 · clip-deposito-aspiradora-roto
+- 2026-12-28 · soporte-pared-aspiradora-escoba
+- 2026-12-28 · recogedor-cinta-persiana-tapa-rota
